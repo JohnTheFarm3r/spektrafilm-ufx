@@ -35,8 +35,10 @@ endforeach()
 set(PROFILE_CURVES_CPP ${GENERATED_DIR}/SpektraGeneratedProfileCurves.cpp)
 set(PROFILE_COUNTS_H ${GENERATED_DIR}/SpektraGeneratedProfileCounts.h)
 set(HANATOS_F32 ${GENERATED_DIR}/SpektraHanatos2025Spectra.f32)
+set(ARCTIC_F16 ${GENERATED_DIR}/SpektraArctic2026Spectra.f16)
 set(GAMUT_F32 ${GENERATED_DIR}/SpektraOutputGamutCompression.f32)
 set(HANATOS_H ${GENERATED_DIR}/SpektraHanatos2025Spectra_f32.h)
+set(ARCTIC_H ${GENERATED_DIR}/SpektraArctic2026Spectra_f16.h)
 set(GAMUT_H ${GENERATED_DIR}/SpektraOutputGamutCompression_f32.h)
 
 file(GLOB PROFILE_JSON CONFIGURE_DEPENDS
@@ -47,12 +49,13 @@ file(GLOB_RECURSE RESOURCE_DATA CONFIGURE_DEPENDS
     "${ENGINE_DATA_DIR}/luts/*")
 
 add_custom_command(
-    OUTPUT ${PROFILE_CURVES_CPP} ${PROFILE_COUNTS_H} ${HANATOS_F32} ${GAMUT_F32}
+    OUTPUT ${PROFILE_CURVES_CPP} ${PROFILE_COUNTS_H} ${HANATOS_F32} ${ARCTIC_F16} ${GAMUT_F32}
     COMMAND ${CMAKE_COMMAND} -E env "SPEKTRAFILM_DATA_DIR=${ENGINE_DATA_DIR}"
         "${Python3_EXECUTABLE}" "${ENGINE_DIR}/tools/generate_profile_curves.py"
         --output "${PROFILE_CURVES_CPP}"
         --counts-output "${PROFILE_COUNTS_H}"
         --hanatos-output "${HANATOS_F32}"
+        --arctic-output "${ARCTIC_F16}"
         --output-gamut-compression-output "${GAMUT_F32}"
     DEPENDS
         "${ENGINE_DIR}/tools/generate_profile_curves.py"
@@ -62,6 +65,7 @@ add_custom_command(
     VERBATIM)
 
 foreach(PAIR "${HANATOS_F32}|${HANATOS_H}|SpektraHanatos2025Spectra_f32"
+             "${ARCTIC_F16}|${ARCTIC_H}|SpektraArctic2026Spectra_f16"
              "${GAMUT_F32}|${GAMUT_H}|SpektraOutputGamutCompression_f32")
     string(REPLACE "|" ";" PARTS "${PAIR}")
     list(GET PARTS 0 IN)

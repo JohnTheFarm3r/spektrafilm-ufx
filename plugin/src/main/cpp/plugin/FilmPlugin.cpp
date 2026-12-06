@@ -79,6 +79,7 @@ const ufx_choice_option kRgbToRaw[] = {
     OPTION("hanatos_2025", "Hanatos 2025", 0),
     OPTION("mallett_2019", "Mallett 2019", 1),
     OPTION("hanatos_2026", "Hanatos 2026", 2),
+    OPTION("arctic_2026", "Arctic 2026", 3),
 };
 
 const ufx_choice_option kColorSpaces[] = {

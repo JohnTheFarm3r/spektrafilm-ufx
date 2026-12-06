@@ -9,7 +9,7 @@
 // CHOICE(id, page, section, label, default index, options array)
 
 // Film
-CHOICE(rgbToRawMethod, "film", "Film", "RGB to Raw", 2, kRgbToRaw)
+CHOICE(rgbToRawMethod, "film", "Film", "RGB to Raw", 3, kRgbToRaw)
 CHOICE(film, "film", "Film", "Stock", 2, kFilmStocks)
 CHOICE(filmFormat, "film", "Film", "Film Format", 4, kFilmFormats)
 FLOAT(filmExposureEv, "film", "Film", "Exposure EV", -8.0, 8.0, 0.0, 2, UFX_PARAM_FLAG_SHOW_SIGN)
@@ -166,7 +166,7 @@ FLOAT(hdrPeakNits, "output", "Color", "Peak Nits", 100.0, 10000.0, 1000.0, 0, 0)
 FLOAT(hdrExposureEv, "output", "Color", "HDR Exposure EV", -8.0, 8.0, 0.0, 2, UFX_PARAM_FLAG_SHOW_SIGN)
 
 // Advanced
-FLOAT(dirCouplersAmount, "advanced", "DIR Couplers", "Amount", 0.0, 2.0, 0.0, 2, 0)
+FLOAT(dirCouplersAmount, "advanced", "DIR Couplers", "Amount", 0.0, 2.0, 0.6, 2, 0)
 FLOAT(dirCouplersDiffusionUm, "advanced", "DIR Couplers", "Diffusion um", 0.0, 100.0, 20.0, 1, 0)
 FLOAT(dirCouplersDiffusionTailUm, "advanced", "DIR Couplers", "Tail um", 0.0, 1000.0, 200.0, 1, 0)
 FLOAT(dirCouplersDiffusionTailWeight, "advanced", "DIR Couplers", "Tail Weight", 0.0, 1.0, 0.06, 3, 0)

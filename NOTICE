@@ -16,14 +16,27 @@ Film engine
   (queue access goes through host lock callbacks), video export paths with
   colour tables were added, GPUs that cannot filter 32-bit float textures
   blend the colour tables in the shader instead, and host-specific error
-  messages were made generic.
+  messages were made generic. The Arctic 2026 RGB to raw method was added,
+  the Hanatos 2026 method balances on the white its spectral table
+  reconstructs, and Arctic 2026 and DIR couplers are on by default.
+
+Arctic 2026 reflectance table
+  plugin/src/main/cpp/spektrafilm/Resources/data/luts/spectral_upsampling/
+  arctic2026beta04_reflectance_xy_tc.npy, and the method in
+  plugin/src/main/cpp/spektrafilm/src/SpektraArcticResponse.h
+  spektrafilm experimental branch by Andrea Volpato
+  https://github.com/andreavolpato/spektrafilm
+  Licensed under the GNU General Public License version 3. The table is
+  included unmodified. See SPEKTRAFILM_LICENSE.txt.
 
 Film profiles and spectral data
   plugin/src/main/cpp/spektrafilm/Resources/data
   spektrafilm by Andrea Volpato
   https://github.com/andreavolpato/spektrafilm
   Profiles are licensed CC BY-SA 4.0. See SPEKTRAFILM_LICENSE.txt.
-  The profile files are included unmodified.
+  The profile files are included unmodified. The neutral print filter values
+  in filters/neutral_print_filters.json were recalibrated for color negative
+  films so neutral grays print without a tint.
 
 Plug-in interface
   plugin/src/main/cpp/ufx/include/ufx/ufx_plugin.h
