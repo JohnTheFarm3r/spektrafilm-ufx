@@ -22,6 +22,8 @@ struct ExternalVulkanContext {
   void (*lockQueue)(void *user) = nullptr;
   void (*unlockQueue)(void *user) = nullptr;
   void *queueLockUser = nullptr;
+  // Optional. Lets the host keep compiled programs between launches.
+  VkPipelineCache pipelineCache = VK_NULL_HANDLE;
 
   bool isValid() const {
     return instance != VK_NULL_HANDLE &&

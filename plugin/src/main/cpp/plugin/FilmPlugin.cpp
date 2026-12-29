@@ -387,6 +387,7 @@ ufx_result pluginCreate(const ufx_host* host, ufx_instance** outInstance, const 
   context.lockQueue = host->lock_queue;
   context.unlockQueue = host->unlock_queue;
   context.queueLockUser = host->host_user;
+  context.pipelineCache = host->pipeline_cache;
   if (!context.isValid()) {
     createError = "The host Vulkan context is incomplete.";
     if (outError) *outError = createError.c_str();

@@ -1686,6 +1686,7 @@ struct VulkanSharedBackend {
   VkPhysicalDevice physicalDevice = VK_NULL_HANDLE;
   VkPhysicalDeviceProperties physicalDeviceProperties{};
   VkDevice device = VK_NULL_HANDLE;
+  VkPipelineCache pipelineCache = VK_NULL_HANDLE;
   uint32_t computeQueueFamily = 0;
   std::vector<std::unique_ptr<QueueSlot>> queueSlots;
   std::atomic<uint32_t> nextQueueSlot{0};
@@ -1773,6 +1774,7 @@ struct VulkanSharedBackend {
       externalLockQueue == externalContext->lockQueue &&
       externalUnlockQueue == externalContext->unlockQueue &&
       externalQueueLockUser == externalContext->queueLockUser &&
+      pipelineCache == externalContext->pipelineCache &&
       queueCount() == 1u &&
       queueForIndex(0u) == externalContext->computeQueue;
   }
@@ -1875,6 +1877,7 @@ private:
       externalLockQueue = externalContext->lockQueue;
       externalUnlockQueue = externalContext->unlockQueue;
       externalQueueLockUser = externalContext->queueLockUser;
+      pipelineCache = externalContext->pipelineCache;
       instance = externalContext->instance;
       physicalDevice = externalContext->physicalDevice;
       device = externalContext->device;
@@ -2093,7 +2096,7 @@ private:
     pipelineInfo.sType = VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO;
     pipelineInfo.stage = stageInfo;
     pipelineInfo.layout = layout;
-    const VkResult result = vkCreateComputePipelines(device, VK_NULL_HANDLE, 1, &pipelineInfo, nullptr, &pipeline);
+    const VkResult result = vkCreateComputePipelines(device, pipelineCache, 1, &pipelineInfo, nullptr, &pipeline);
     if (result != VK_SUCCESS) {
       const std::string context = std::string("vkCreateComputePipelines(") + name + ")";
       lastError = vkErrorWithDevice(context.c_str(), result, physicalDeviceProperties);
@@ -5471,10 +5474,11 @@ bool VulkanRenderer::Impl::ensureVideoEffectResources(uint32_t program, uint32_t
   return true;
 }
 
-// The colour tables cover display SDR print and scan looks rendered from linear Rec.709 in one frame.
+// The colour tables cover SDR and HDR display print and scan looks rendered from linear Rec.709 in one frame.
 bool VulkanRenderer::Impl::videoColourTablesEligible(const RenderParams &params, uint32_t width, uint32_t height) {
   if (videoColourTablesUnavailable || !envFlagEnabledOrDefault("SPEKTRAFILM_VULKAN_VIDEO_COLOUR_TABLES", true)) return false;
-  if (params.renderOutput != RenderOutputMode::FinalPreview || params.outputRole != OutputRole::DisplaySdr ||
+  if (params.renderOutput != RenderOutputMode::FinalPreview ||
+      (params.outputRole != OutputRole::DisplaySdr && params.outputRole != OutputRole::DisplayHdr) ||
       (params.process != ProcessMode::PrintSimulation && params.process != ProcessMode::ScanNegative) ||
       params.inputColorSpace != ColorSpace::LinearRec709 ||
       !envFlagEnabledOrDefault("SPEKTRAFILM_VULKAN_PRINT_SCAN_PASS", true)) {
