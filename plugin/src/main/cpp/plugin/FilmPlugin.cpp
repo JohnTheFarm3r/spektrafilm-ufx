@@ -19,7 +19,7 @@
 
 namespace {
 
-constexpr const char* kPluginVersion = "1.0.0";
+constexpr const char* kPluginVersion = "1.0.2";
 
 // Photo exports at or above this pixel count render in tiles to bound GPU memory.
 constexpr uint64_t kTiledPhotoExportMinPixels = 16000001ull;
